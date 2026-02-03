@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Indian Standard Time</title>
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: Arial, sans-serif;
+      background: #0f2027;
+      color: white;
+    }
+
+    .box {
+      text-align: center;
+      padding: 40px 60px;
+      border-radius: 15px;
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    a {
+      color: #00ffcc;
+      font-size: 1.3rem;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
+    #time {
+      margin-top: 20px;
+      font-size: 2rem;
+      font-weight: bold;
+      display: none;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="box">
+    <a id="showTime">Show Indian Standard Time</a>
+    <div id="time"></div>
+  </div>
+
+  <script>
+    const link = document.getElementById("showTime");
+    const timeDiv = document.getElementById("time");
+    let timerStarted = false;
+
+    function getISTTime() {
+      return new Date(
+        new Date().toLocaleString("en-US", { timeZone: "Asia/Kolkata" })
+      );
+    }
+
+    link.addEventListener("click", () => {
+      timeDiv.style.display = "block";
+
+      if (!timerStarted) {
+        timerStarted = true;
+
+        setInterval(() => {
+          const ist = getISTTime();
+          timeDiv.innerText =
+            ist.toLocaleTimeString("en-IN") + " IST";
+        }, 1000);
+      }
+    });
+  </script>
+
+</body>
+</html>
